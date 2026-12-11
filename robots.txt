@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vika01083515559.github.io/sitemap.xml
