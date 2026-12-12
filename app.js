@@ -1,28 +1,28 @@
 /* ==========================================================================
-   CraftyNook Home — Логика каталога, мультиязычности (RU / EN) и фильтров
-   Версия: v1.0.0
+   CraftyNook Home — Логика каталога, статей-советов, RU/EN и фильтров
+   Версия: v1.1.0
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.0.0';
+  const APP_VERSION = 'v1.1.0';
   const STORAGE_LANG_KEY = 'craftynook_home_lang_v1';
   const SUPPORTED_LANGS = ['ru', 'en'];
 
   // Ссылка на профиль Pinterest. После смены ника достаточно заменить адрес здесь
-  // (и при желании в атрибутах href в index.html для работы без JavaScript).
-  const PINTEREST_PROFILE_URL = 'https://www.pinterest.com/kuksinaalena77/';
+  // (и при желании в атрибутах href в HTML-файлах для работы без JavaScript).
+  const PINTEREST_PROFILE_URL = 'https://www.pinterest.com/craftynookhome/';
 
   const I18N = {
     ru: {
       htmlLang: 'ru',
-      pageTitle: 'CraftyNook Home — Бесплатные PDF-выкройки для шитья и вязания',
+      pageTitle: 'CraftyNook Home — Бесплатные PDF-выкройки и советы по шитью',
       pageDescription:
-        'Бесплатные проверенные PDF-выкройки A4 в масштабе 1:1: подушки-овечки, мягкие игрушки, уютный текстиль для дома и вязаный декор с пошаговыми инструкциями.',
-      ogTitle: 'CraftyNook Home — Бесплатные PDF-выкройки, шитьё и вязание для уютного дома',
+        'Бесплатные проверенные PDF-выкройки A4 в масштабе 1:1 (подушки-овечки и мягкие игрушки) и практичные лайфхаки по шитью букле, вельвета и фетра.',
+      ogTitle: 'CraftyNook Home — Бесплатные PDF-выкройки, шитьё и уютные советы для дома',
       ogDescription:
-        'Простые и проверенные выкройки подушек, игрушек и домашнего текстиля в формате PDF A4 (1:1). Удобно распечатать дома и сшить за вечер.',
+        'Простые и проверенные выкройки подушек-овечек в формате PDF A4 (1:1) и понятные советы по работе с букле, вельветом и фетром.',
 
       brandSub: 'Бесплатные PDF-выкройки, шитьё и вязание для уютного дома',
       pinterestHeader: 'Pinterest',
@@ -32,19 +32,23 @@
       heroKicker: 'PDF A4 · Масштаб 1:1 · Бесплатно',
       heroTitle: 'Уютные выкройки для дома, которые легко сшить за вечер',
       heroLead:
-        'Здесь собраны простые и проверенные выкройки игрушек, декоративных подушек и домашнего текстиля в формате PDF A4 (масштаб 1:1) с контрольным квадратом и понятными шагами. Выбирайте проект, печатайте листы на обычном домашнем принтере и творите в удовольствие — без регистрации и сложных расчётов.',
+        'Здесь собраны простые и проверенные выкройки подушек и мягких игрушек в формате PDF A4 (масштаб 1:1) и практичные советы по работе с капризными тканями. Выбирайте проект, печатайте листы на обычном домашнем принтере и шейте в удовольствие — без регистрации и сложных расчётов.',
       heroImgAlt:
-        'Уютный рабочий стол для рукоделия: кремовое букле, бежевый вельвет, деревянный крючок с пряжей, винтажные ножницы, бумажная выкройка и чашка чая',
+        'Уютный рабочий стол рукодельницы сверху: кремовое букле, бежевый вельвет, моток хлопковой пряжи, деревянный крючок, винтажные ножницы, деревянные пуговицы, игольница и чашка чая',
 
-      catalogTitle: 'Каталог выкроек и мастер-классов',
+      catalogTitle: 'Каталог выкроек и советов',
       catalogDesc:
-        'Выберите категорию, чтобы быстро найти подходящий проект для шитья или вязания.',
+        'Выбирайте готовые PDF-выкройки или читайте короткие швейные лайфхаки, которые помогут сшить изделие аккуратно с первого раза.',
       tabAll: 'Все',
-      tabPillowsToys: 'Подушки и игрушки',
-      tabHomeTextiles: 'Текстиль для дома',
-      tabCrochet: 'Вязание',
-      emptyCatalog: 'В этой категории пока нет выкроек — новые мастер-классы появятся совсем скоро.',
+      tabPatterns: 'Выкройки и мастер-классы',
+      tabTips: 'Полезные советы и лайфхаки',
+      emptyCatalog: 'В этом разделе пока нет материалов.',
       cardMetaAria: 'Особенности выкройки',
+
+      groupPatternsTitle: 'Выкройки и мастер-классы',
+      groupPatternsSub: 'Готовые PDF A4 с проверочным квадратом 5×5 см',
+      groupTipsTitle: 'Лайфхаки по шитью',
+      groupTipsSub: 'Практичные шпаргалки для работы с букле, вельветом и PDF-выкройками',
 
       benefitsTitle: 'Почему наши выкройки удобны',
       benefitsDesc:
@@ -62,17 +66,18 @@
       benefit4Text:
         'Открывайте мастер-класс и сразу скачивайте нужный размер PDF без подписок и паролей.',
 
+      backToCatalog: '← Назад в каталог CraftyNook Home',
       footerNote:
         'Все выкройки и мастер-классы предоставляются бесплатно и предназначены исключительно для личного творчества.'
     },
     en: {
       htmlLang: 'en',
-      pageTitle: 'CraftyNook Home — Free Printable PDF Sewing & Crochet Patterns',
+      pageTitle: 'CraftyNook Home — Free Printable PDF Patterns & Sewing Tips',
       pageDescription:
-        'Free tested 1:1 scale A4 PDF patterns for cozy pillows, soft toys, home textiles, and crochet decor with clear step-by-step instructions.',
-      ogTitle: 'CraftyNook Home — Free Printable PDF Patterns for Cozy Sewing & Crochet',
+        'Free tested 1:1 scale A4 PDF patterns for cozy sheep pillows and plush toys, plus practical sewing tips for bouclé, corduroy, felt, and home printing.',
+      ogTitle: 'CraftyNook Home — Free Printable PDF Patterns & Cozy Sewing Tips',
       ogDescription:
-        'Simple, tested A4 PDF patterns (1:1 scale) for handmade pillows, plush toys, and cozy home textiles you can easily make in an evening.',
+        'Simple, tested A4 PDF patterns (1:1 scale) for handmade sheep pillows and practical sewing tricks for bouclé, corduroy, and felt.',
 
       brandSub: 'Free Printable PDF Patterns — Cozy Sewing & Crochet for Home',
       pinterestHeader: 'Pinterest',
@@ -82,19 +87,23 @@
       heroKicker: 'PDF A4 · 1:1 Scale · Free Access',
       heroTitle: 'Cozy Handmade Patterns You Can Easily Make in an Evening',
       heroLead:
-        'Welcome to a curated collection of simple, tested patterns for pillows, plush toys, and home textiles in printable PDF A4 format (true 1:1 scale). Print the sheets on any home printer, check the test square, and enjoy stress-free sewing or crochet with clear step-by-step instructions.',
+        'Welcome to a curated collection of simple, tested patterns for pillows and soft toys in printable PDF A4 format (true 1:1 scale), paired with practical sewing tips. Print the sheets on any home printer, check the test square, and enjoy stress-free crafting with clear step-by-step instructions.',
       heroImgAlt:
-        'Cozy sunlit sewing and crochet craft table with cream bouclé fabric, beige corduroy, wooden crochet hook, cotton yarn, brass scissors, kraft paper pattern, and a cup of tea',
+        'Overhead view of a cozy craft table with folded cream bouclé, warm beige corduroy, cotton yarn ball, wooden crochet hook, brass scissors, wooden buttons, pincushion, and a mug of tea',
 
-      catalogTitle: 'Pattern & Tutorial Catalog',
+      catalogTitle: 'Patterns & Sewing Tips Catalog',
       catalogDesc:
-        'Pick a category below to browse ready-to-print patterns and upcoming cozy projects.',
+        'Browse ready-to-print A4 PDF patterns or read quick practical sewing guides to get neat results on your very first try.',
       tabAll: 'All',
-      tabPillowsToys: 'Pillows & Toys',
-      tabHomeTextiles: 'Home Textiles',
-      tabCrochet: 'Crochet & Knitting',
-      emptyCatalog: 'No patterns in this category yet — new tutorials are coming very soon.',
+      tabPatterns: 'Patterns & Tutorials',
+      tabTips: 'Sewing Tips & Tricks',
+      emptyCatalog: 'No items in this section yet.',
       cardMetaAria: 'Pattern highlights',
+
+      groupPatternsTitle: 'Patterns & Tutorials',
+      groupPatternsSub: 'Ready-to-print A4 PDFs with a 5×5 cm (2×2") test square',
+      groupTipsTitle: 'Sewing Tips & Tricks',
+      groupTipsSub: 'Practical cheat sheets for bouclé, corduroy, felt, and 1:1 PDF printing',
 
       benefitsTitle: 'Why Our Patterns Are Easy to Use',
       benefitsDesc:
@@ -112,6 +121,7 @@
       benefit4Text:
         'Open any tutorial and download your PDF pattern right away with zero accounts or forms.',
 
+      backToCatalog: '← Back to CraftyNook Home Catalog',
       footerNote:
         'All patterns and tutorials are free and intended for personal, non-commercial crafting only.'
     }
@@ -162,31 +172,42 @@
     return navLang.startsWith('ru') ? 'ru' : 'en';
   }
 
-  function formatCount(count, lang) {
+  function formatCount(count, category, lang) {
     if (lang === 'en') {
-      return count === 1 ? 'Showing 1 pattern' : `Showing ${count} patterns`;
+      if (category === 'patterns') {
+        return count === 1 ? 'Showing 1 pattern' : `Showing ${count} patterns`;
+      }
+      if (category === 'tips') {
+        return count === 1 ? 'Showing 1 sewing tip' : `Showing ${count} sewing tips`;
+      }
+      return count === 1 ? 'Showing 1 item' : `Showing ${count} items`;
     }
+
     const mod10 = count % 10;
     const mod100 = count % 100;
-    let word = 'выкроек';
-    if (mod10 === 1 && mod100 !== 11) {
-      word = 'выкройка';
-    } else if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) {
-      word = 'выкройки';
+    const isOne = mod10 === 1 && mod100 !== 11;
+    const isFew = mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14);
+
+    if (category === 'patterns') {
+      const word = isOne ? 'выкройка' : isFew ? 'выкройки' : 'выкроек';
+      return `Показано: ${count} ${word}`;
     }
+    if (category === 'tips') {
+      const word = isOne ? 'совет' : isFew ? 'совета' : 'советов';
+      return `Показано: ${count} ${word}`;
+    }
+    const word = isOne ? 'материал' : isFew ? 'материала' : 'материалов';
     return `Показано: ${count} ${word}`;
   }
 
   function buildLocalizedHref(baseHref, lang) {
-    try {
-      const url = new URL(baseHref, window.location.href);
-      url.searchParams.set('lang', lang);
-      return url.toString();
-    } catch (err) {
-      console.warn('Некорректная ссылка карточки:', baseHref, err);
-      const separator = baseHref.includes('?') ? '&' : '?';
-      return `${baseHref}${separator}lang=${encodeURIComponent(lang)}`;
+    let cleanBase = baseHref.split('#')[0];
+    const hash = baseHref.includes('#') ? `#${baseHref.split('#')[1]}` : '';
+    if (window.location.protocol === 'file:' && cleanBase.endsWith('/')) {
+      cleanBase += 'index.html';
     }
+    const separator = cleanBase.includes('?') ? '&' : '?';
+    return `${cleanBase}${separator}lang=${encodeURIComponent(lang)}${hash}`;
   }
 
   function updateMetaTag(selector, value) {
@@ -202,7 +223,7 @@
     });
   }
 
-  function updatePatternLinks(lang) {
+  function updateLocalizedLinks(lang) {
     document.querySelectorAll('a[data-base-href]').forEach((link) => {
       const baseHref = link.getAttribute('data-base-href');
       if (baseHref) {
@@ -221,8 +242,11 @@
     });
 
     const cards = document.querySelectorAll('.pattern-card');
-    let visibleCount = 0;
+    if (!cards.length) {
+      return;
+    }
 
+    let visibleCount = 0;
     cards.forEach((card) => {
       const cardCat = card.dataset.category || '';
       const shouldShow = currentCategory === 'all' || cardCat === currentCategory;
@@ -232,6 +256,11 @@
       }
     });
 
+    document.querySelectorAll('.catalog-group[data-group]').forEach((group) => {
+      const visibleInGroup = group.querySelectorAll('.pattern-card:not(.is-hidden)').length;
+      group.classList.toggle('is-hidden', visibleInGroup === 0);
+    });
+
     const emptyEl = document.getElementById('catalog-empty');
     if (emptyEl) {
       emptyEl.hidden = visibleCount > 0;
@@ -239,7 +268,7 @@
 
     const countEl = document.getElementById('catalog-count');
     if (countEl) {
-      countEl.textContent = formatCount(visibleCount, currentLang);
+      countEl.textContent = formatCount(visibleCount, currentCategory, currentLang);
     }
   }
 
@@ -260,11 +289,16 @@
     }
 
     // Обновление <html lang>, <title>, <meta name="description"> и Open Graph
+    // Если на странице (например, в /tips/*.html) заданы data-title-ru / data-title-en на <body>, используем их
+    const body = document.body;
+    const customTitle = body ? body.getAttribute(normalized === 'ru' ? 'data-title-ru' : 'data-title-en') : null;
+    const customDesc = body ? body.getAttribute(normalized === 'ru' ? 'data-desc-ru' : 'data-desc-en') : null;
+
     document.documentElement.lang = t.htmlLang;
-    document.title = t.pageTitle;
-    updateMetaTag('meta[name="description"]', t.pageDescription);
-    updateMetaTag('meta[property="og:title"]', t.ogTitle);
-    updateMetaTag('meta[property="og:description"]', t.ogDescription);
+    document.title = customTitle || t.pageTitle;
+    updateMetaTag('meta[name="description"]', customDesc || t.pageDescription);
+    updateMetaTag('meta[property="og:title"]', customTitle || t.ogTitle);
+    updateMetaTag('meta[property="og:description"]', customDesc || t.ogDescription);
 
     // Статичные тексты по словарю data-i18n
     document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -289,8 +323,7 @@
       }
     });
 
-    // Локализуемые карточки каталога через data-ru / data-en
-    // (чтобы новые карточки можно было добавлять прямо в HTML без правки JS)
+    // Локализуемые тексты карточек и страниц советов через data-ru / data-en
     const textAttr = normalized === 'ru' ? 'data-ru' : 'data-en';
     document.querySelectorAll('[data-ru][data-en]').forEach((el) => {
       const val = el.getAttribute(textAttr);
@@ -314,8 +347,8 @@
       btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
 
-    // Динамическая подстановка ?lang=ru или ?lang=en ко всем ссылкам на выкройки
-    updatePatternLinks(normalized);
+    // Динамическая подстановка ?lang=ru или ?lang=en ко всем ссылкам каталога и навигации
+    updateLocalizedLinks(normalized);
 
     // Обновление счётчика карточек в текущей категории
     applyFilter(currentCategory);
