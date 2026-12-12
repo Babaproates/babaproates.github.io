@@ -1,12 +1,12 @@
 /* ==========================================================================
    CraftyNook Home — Логика каталога, статей-советов, RU/EN и фильтров
-   Версия: v1.1.1
+   Версия: v1.1.2
    ========================================================================== */
 
 (function () {
   'use strict';
 
-  const APP_VERSION = 'v1.1.1';
+  const APP_VERSION = 'v1.1.2';
   const STORAGE_LANG_KEY = 'craftynook_home_lang_v1';
   const SUPPORTED_LANGS = ['ru', 'en'];
 
